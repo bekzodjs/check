@@ -13,7 +13,6 @@ import { User } from '../users/user.entity';
 import { AssignTaskDto, CreateTaskDto, TasksQueryDto, UpdateTaskDto } from './dto/task.dto';
 import { Task } from './task.entity';
 
-/** Overdue = due_date passed AND not completed/cancelled (computed, not a status). */
 export function overdueSql(alias = 't') {
   return `(${alias}.due_date < :today AND ${alias}.status NOT IN (:...finished))`;
 }
@@ -27,12 +26,6 @@ export class TasksService {
     @InjectRepository(User) private readonly users: Repository<User>,
   ) {}
 
-  /**
-   * Row-level visibility:
-   *  - admin    → every task
-   *  - manager  → tasks they created or tasks of their own clients
-   *  - employee → only tasks assigned to them
-   */
   scoped(user: User, withRelations = true): SelectQueryBuilder<Task> {
     const qb = this.tasks.createQueryBuilder('t');
     if (withRelations) {
@@ -138,9 +131,8 @@ export class TasksService {
     return this.findOne(id, user);
   }
 
-  /** Status change: admin, owning manager, or the assigned employee. */
   async changeStatus(id: string, status: Task['status'], user: User): Promise<Task> {
-    const task = await this.findOne(id, user); // scope already guarantees employee is the assignee
+    const task = await this.findOne(id, user);
     if (user.role === Role.MANAGER) this.assertCanManage(task, user);
     await this.tasks.update(id, { status });
     return this.findOne(id, user);
@@ -163,8 +155,6 @@ export class TasksService {
     await this.tasks.delete(id);
   }
 
-  // ---------------------------------------------------------------- helpers
-
   private assertCanManage(task: Task, user: User) {
     if (user.role === Role.ADMIN) return;
     if (
@@ -182,7 +172,6 @@ export class TasksService {
     }
   }
 
-  /** Client must exist, must not be soft-deleted, and a manager may only use their own clients. */
   private async validateClient(clientId: string, user: User): Promise<Client> {
     const client = await this.clients.findOne({ where: { id: clientId } });
     if (!client) throw new BadRequestException('Client not found');

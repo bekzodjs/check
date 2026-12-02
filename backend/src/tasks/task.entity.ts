@@ -62,7 +62,6 @@ export class Task {
   })
   priority: TaskPriority;
 
-  /** Stored as DATE; returned as "YYYY-MM-DD" string. */
   @Index()
   @Column({ type: 'date', nullable: true })
   due_date: string | null;
@@ -73,9 +72,6 @@ export class Task {
   @UpdateDateColumn({ type: 'timestamptz' })
   updated_at: Date;
 
-  /**
-   * Overdue is NOT a status: it is computed — due_date has passed and the task is not finished.
-   */
   is_overdue: boolean;
 
   @AfterLoad()

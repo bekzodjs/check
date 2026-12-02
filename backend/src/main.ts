@@ -1,3 +1,4 @@
+import './load-env';
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -18,11 +19,9 @@ async function bootstrap() {
     .addBearerAuth()
     .build();
   const document = SwaggerModule.createDocument(app, config);
-  // Swagger UI → /api/docs, raw OpenAPI JSON → /api/docs-json
   SwaggerModule.setup('api/docs', app, document, {
     swaggerOptions: { persistAuthorization: true },
   });
-  // Redoc → /api/redoc
   app.getHttpAdapter().get('/api/redoc', (_req: Request, res: Response) => {
     res.type('html').send(`<!doctype html><html><head><title>Webtexno CRM — ReDoc</title>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1">

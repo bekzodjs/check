@@ -51,7 +51,6 @@ export class UsersService {
     return paginate(qb, q.page, q.page_size);
   }
 
-  /** Active employees: used by admins/managers when assigning tasks. */
   assignees() {
     return this.users.find({
       where: { role: Role.EMPLOYEE, is_active: true },
@@ -83,7 +82,7 @@ export class UsersService {
       password: await this.hashPassword(dto.password),
     });
     const saved = await this.users.save(entity);
-    return this.findOne(saved.id); // re-read so the password hash is never returned
+    return this.findOne(saved.id);
   }
 
   async update(id: string, dto: UpdateUserDto, actor?: User): Promise<User> {

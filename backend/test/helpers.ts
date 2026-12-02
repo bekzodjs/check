@@ -19,7 +19,6 @@ export async function createApp(): Promise<INestApplication<App>> {
 
 let counter = 0;
 
-/** Creates a user with the given role directly through the service and logs them in. */
 export async function makeUser(app: INestApplication<App>, role: Role) {
   counter += 1;
   const email = `${role}${counter}@test.uz`;

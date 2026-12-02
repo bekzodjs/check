@@ -26,7 +26,6 @@ import { UsersModule } from './users/users.module';
   ],
   controllers: [HealthController],
   providers: [
-    // Order matters: authenticate first, then check roles.
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
   ],

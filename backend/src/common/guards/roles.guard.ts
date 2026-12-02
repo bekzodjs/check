@@ -3,11 +3,6 @@ import { Reflector } from '@nestjs/core';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 import { Role } from '../enums';
 
-/**
- * Global guard: enforces @Roles(...) metadata.
- * Routes without metadata are open to any authenticated user;
- * object-level checks (ownership) are done in services.
- */
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}

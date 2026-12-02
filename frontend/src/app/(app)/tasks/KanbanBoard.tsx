@@ -8,11 +8,6 @@ import { useAuth } from '@/lib/auth';
 import { canChangeStatus, fmtDate, initials, STATUS_LABEL, STATUS_STYLE, STATUSES } from '@/lib/format';
 import type { Task, TaskStatus } from '@/lib/types';
 
-/**
- * Kanban board with 4 status columns.
- * Desktop: HTML5 drag & drop between columns.
- * Touch devices: each card has a compact "move to" select (drag & drop is unreliable on mobile).
- */
 export function KanbanBoard({
   tasks,
   onMove,

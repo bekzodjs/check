@@ -12,7 +12,6 @@ import { useAuth } from '@/lib/auth';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^\+?[0-9\s\-()]{7,20}$/;
 
-/** Public sign-up. There is intentionally no role selector: the backend always creates an employee. */
 export default function RegisterPage() {
   const { register, user, loading } = useAuth();
   const router = useRouter();

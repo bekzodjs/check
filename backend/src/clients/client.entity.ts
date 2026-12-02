@@ -42,7 +42,6 @@ export class Client {
   @JoinColumn({ name: 'created_by_id' })
   created_by: User | null;
 
-  /** Soft delete flag: deleted clients are hidden everywhere and can't receive tasks. */
   @Index()
   @Column({ default: false })
   is_deleted: boolean;

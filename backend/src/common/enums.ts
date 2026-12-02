@@ -18,5 +18,4 @@ export enum TaskPriority {
   URGENT = 'urgent',
 }
 
-/** Statuses that are considered "finished": such tasks are never counted as overdue. */
 export const FINISHED_STATUSES = [TaskStatus.COMPLETED, TaskStatus.CANCELLED];

@@ -19,7 +19,6 @@ body {
   @apply bg-slate-50 text-slate-800 antialiased;
 }
 
-/* Thin, unobtrusive scrollbars for the kanban board and tables */
 .scroll-thin::-webkit-scrollbar {
   height: 8px;
   width: 8px;

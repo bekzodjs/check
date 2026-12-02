@@ -47,7 +47,6 @@ export function TaskForm({ open, task, clients, assignees, onClose, onSaved }: P
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm({ ...form, [k]: e.target.value });
 
-  // When editing a task whose client was deleted, keep it visible in the dropdown.
   const clientOptions = task && !clients.some((c) => c.id === task.client_id) ? [task.client, ...clients] : clients;
   const assigneeOptions =
     task?.assigned_to && !assignees.some((a) => a.id === task.assigned_to_id) ? [task.assigned_to, ...assignees] : assignees;
