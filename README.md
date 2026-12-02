@@ -6,7 +6,7 @@ A single web platform for managing a company's employees, clients and tasks (the
 |---|---|
 | Backend | Node.js 22, **NestJS 11**, TypeORM, **PostgreSQL 16**, JWT (access + refresh, rotation), class-validator, Swagger/OpenAPI + Redoc |
 | Frontend | **Next.js 15** (App Router), React 19, TypeScript, **Tailwind CSS 4**, Recharts, lucide-react |
-| Infrastructure | Docker, Docker Compose, GitLab CI (`.gitlab-ci.yml`) |
+| Infrastructure | Docker, Docker Compose, GitHub Actions (`.github/workflows/ci.yml`) |
 | Tests | Jest + Supertest — e2e (auth, roles, CRUD, permissions, business rules) |
 
 > The task named Django, but the company's message allowed *"any framework in python, js, php or java"*, so the backend is written in **NestJS (JS/TS)**. Every requirement (DB schema, endpoints, RBAC, rules) is implemented in full.
@@ -14,6 +14,24 @@ A single web platform for managing a company's employees, clients and tasks (the
 ---
 
 ## 1. Quick start
+
+### Option A — development mode with one command
+
+Requirements: Node.js 20+, Docker Desktop.
+
+```bash
+npm install      # installs root, backend and frontend dependencies
+npm run dev      # starts PostgreSQL (Docker), backend (watch) and frontend (Next dev) together
+```
+
+`npm run dev` creates `.env` from `.env.example` if it is missing, starts only the `db` container
+(published on `localhost:55432`), runs migrations and the seed, then launches the NestJS API on `:8000`
+and Next.js on `:3000` side by side. Ctrl+C stops both; `npm run db:stop` stops the database.
+
+> If the full Docker stack is already running, stop its app containers first so ports 3000/8000 are free:
+> `docker compose stop backend frontend`.
+
+### Option B — everything in Docker
 
 ```bash
 cp .env.example .env
@@ -53,10 +71,9 @@ On startup the backend automatically:
 # in Docker (uses a separate crm_test database)
 docker compose --profile test run --rm backend-test
 
-# or locally (needs a running PostgreSQL)
-cd backend
-npm ci
-DB_HOST=localhost DB_PORT=5432 DB_USER=crm DB_PASSWORD=crm TEST_DB_NAME=crm_test npm test
+# or locally against the compose database (reads the root .env)
+docker compose up -d --wait db
+npm test
 ```
 
 The **30 e2e tests** cover:
@@ -157,7 +174,8 @@ New migration: `cd backend && npm run migration:generate -- src/database/migrati
 │       └── lib/              API client (auto refresh), auth context, types
 ├── docker/postgres-init/     creates the test DB
 ├── docker-compose.yml
-├── .gitlab-ci.yml
+├── .github/workflows/ci.yml
+├── package.json              npm run dev (db + backend + frontend)
 └── .env.example
 ```
 
@@ -173,17 +191,15 @@ New migration: `cd backend && npm run migration:generate -- src/database/migrati
 ## 8. Git workflow
 
 - `main`: stable version, `develop`: integration branch, `feature/*`: new features.
-- Each feature is merged into `develop` through a **Merge Request**, and `develop` into `main` at release.
-- GitLab CI: `backend:test` (type-check + e2e tests with Postgres) and `frontend:build`.
+- Each feature is merged into `develop` through a **Pull Request** on GitHub, and `develop` into `main` at release.
+- GitHub Actions (`.github/workflows/ci.yml`) runs on every push and PR: `backend` (type-check, build, e2e tests with a Postgres service), `frontend` (type-check, build) and `docker` (`docker compose build`).
 
-### Local development (without Docker)
+### Running the apps separately
 
 ```bash
-# backend
-cd backend && npm ci
-cp ../.env.example .env   # set DB_HOST=localhost, DB_NAME, DB_USER, DB_PASSWORD
-npm run migration:run && npm run seed && npm run start:dev
-
-# frontend
-cd frontend && npm ci && npm run dev
+docker compose up -d --wait db
+cd backend && npm run dev     # migrations + seed + nest start --watch
+cd frontend && npm run dev    # next dev on :3000
 ```
+
+Both apps read the root `.env` (backend via dotenv; frontend defaults to `http://localhost:8000/api/v1`).

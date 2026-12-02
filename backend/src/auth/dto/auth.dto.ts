@@ -3,7 +3,6 @@ import { Transform } from 'class-transformer';
 import { IsEmail, IsJWT, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 import { CreateUserDto, PHONE_REGEX } from '../../users/dto/user.dto';
 
-/** Public registration: role cannot be chosen, it is always "employee". */
 export class RegisterDto extends OmitType(CreateUserDto, ['role', 'is_active'] as const) {}
 
 export class LoginDto {

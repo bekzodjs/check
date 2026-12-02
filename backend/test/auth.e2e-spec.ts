@@ -41,7 +41,7 @@ describe('Auth (e2e)', () => {
       .where('u.email = :e', { e: 'ali@example.com' })
       .getOne();
     expect(hash!.password).not.toBe(body.password);
-    expect(hash!.password.startsWith('$2')).toBe(true); // bcrypt
+    expect(hash!.password.startsWith('$2')).toBe(true);
   });
 
   it('register rejects role escalation attempts', async () => {

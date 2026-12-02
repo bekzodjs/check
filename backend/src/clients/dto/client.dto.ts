@@ -56,7 +56,6 @@ export class CreateClientDto {
 export class UpdateClientDto extends PartialType(CreateClientDto) {}
 
 export class ClientsQueryDto extends PaginationQueryDto {
-  /** Filter by creator (admin only has effect) */
   @IsOptional()
   @IsUUID()
   created_by?: string;
@@ -65,12 +64,10 @@ export class ClientsQueryDto extends PaginationQueryDto {
   @IsString()
   company_name?: string;
 
-  /** created_at >= date (YYYY-MM-DD) */
   @IsOptional()
   @IsDateString()
   created_from?: string;
 
-  /** created_at <= date (YYYY-MM-DD) */
   @IsOptional()
   @IsDateString()
   created_to?: string;

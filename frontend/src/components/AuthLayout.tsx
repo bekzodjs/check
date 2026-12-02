@@ -1,6 +1,5 @@
 import { CheckCircle2, LayoutGrid } from 'lucide-react';
 
-/** Split-screen layout for login/register: brand panel on desktop, form only on mobile. */
 export function AuthLayout({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">

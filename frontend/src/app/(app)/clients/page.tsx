@@ -115,7 +115,6 @@ export default function ClientsPage() {
           </div>
         ) : (
           <div className={loading ? 'opacity-60 transition' : 'transition'}>
-            {/* Table (≥ 768px) */}
             <div className="scroll-thin hidden overflow-x-auto md:block">
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500">
@@ -158,7 +157,6 @@ export default function ClientsPage() {
               </table>
             </div>
 
-            {/* Cards (< 768px) */}
             <ul className="divide-y divide-slate-100 md:hidden">
               {data?.results.map((cl) => (
                 <li key={cl.id} className="flex gap-3 p-4">

@@ -36,7 +36,6 @@ export class CreateUserDto {
   @MaxLength(255)
   email: string;
 
-  /** Min 8 chars, at least one letter and one digit */
   @IsString()
   @MinLength(8)
   @MaxLength(128)
@@ -50,12 +49,10 @@ export class CreateUserDto {
   @Matches(PHONE_REGEX, { message: 'phone must be a valid phone number' })
   phone?: string;
 
-  /** Defaults to "employee" */
   @IsOptional()
   @IsEnum(Role)
   role?: Role;
 
-  /** Defaults to true */
   @IsOptional()
   @IsBoolean()
   is_active?: boolean;

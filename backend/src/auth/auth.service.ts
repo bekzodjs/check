@@ -16,7 +16,6 @@ interface RefreshPayload {
   type: 'refresh';
 }
 
-/** Parses "15m", "7d", "3600" into seconds. */
 function toSeconds(value: string): number {
   const m = /^(\d+)([smhd]?)$/.exec(value.trim());
   if (!m) return 900;
@@ -38,14 +37,12 @@ export class AuthService {
   ) {}
 
   async register(dto: RegisterDto) {
-    // Role is forced on the server: public sign-up always creates an employee.
     const user = await this.usersService.create({ ...dto, role: Role.EMPLOYEE, is_active: true });
     return { user, ...(await this.issueTokens(user)) };
   }
 
   async login(dto: LoginDto) {
     const found = await this.usersService.findByEmailWithPassword(dto.email);
-    // Same message for unknown email and wrong password (no user enumeration).
     if (!found || !(await bcrypt.compare(dto.password, found.password))) {
       throw new UnauthorizedException('Invalid email or password');
     }
@@ -54,7 +51,6 @@ export class AuthService {
     return { user, ...(await this.issueTokens(user)) };
   }
 
-  /** Refresh-token rotation: the old token is revoked and a new pair is issued. */
   async refresh(token: string) {
     const payload = await this.verifyRefresh(token);
     const row = await this.tokens.findOne({ where: { id: payload.jti } });
