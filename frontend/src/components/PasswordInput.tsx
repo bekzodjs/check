@@ -4,7 +4,6 @@ import { Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import { Input } from './ui';
 
-/** Password field with a show/hide toggle. */
 export function PasswordInput(props: React.InputHTMLAttributes<HTMLInputElement> & { error?: string }) {
   const [show, setShow] = useState(false);
   return (

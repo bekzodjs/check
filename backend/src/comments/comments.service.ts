@@ -12,7 +12,6 @@ export class CommentsService {
     private readonly tasks: TasksService,
   ) {}
 
-  /** Anyone who can see the task can read its comments. */
   async list(taskId: string, user: User) {
     await this.tasks.findOne(taskId, user);
     return this.comments.find({
@@ -22,7 +21,6 @@ export class CommentsService {
     });
   }
 
-  /** Anyone who can see the task can comment on it. */
   async create(taskId: string, text: string, user: User) {
     await this.tasks.findOne(taskId, user);
     const saved = await this.comments.save(
@@ -31,7 +29,6 @@ export class CommentsService {
     return this.get(saved.id);
   }
 
-  /** Only the author may edit their comment. */
   async update(id: string, text: string, user: User) {
     const c = await this.get(id);
     if (c.user_id !== user.id) throw new ForbiddenException('Only the author can edit this comment');
@@ -39,7 +36,6 @@ export class CommentsService {
     return this.get(id);
   }
 
-  /** Only the author may delete their comment. */
   async remove(id: string, user: User) {
     const c = await this.get(id);
     if (c.user_id !== user.id) {

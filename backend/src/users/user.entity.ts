@@ -23,7 +23,6 @@ export class User {
   @Column({ length: 255 })
   email: string;
 
-  /** bcrypt hash; never selected unless explicitly requested. */
   @Column({ select: false })
   password: string;
 

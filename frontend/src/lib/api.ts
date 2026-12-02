@@ -20,7 +20,6 @@ export const tokenStore = {
   },
 };
 
-/** Error thrown for any non-2xx response. `messages` holds backend validation messages. */
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -29,7 +28,6 @@ export class ApiError extends Error {
     super(messages[0] || `Request failed (${status})`);
   }
 
-  /** Maps NestJS class-validator messages ("email must be an email") to { email: "..." }. */
   fieldErrors(): Record<string, string> {
     const out: Record<string, string> = {};
     for (const m of this.messages) {
@@ -59,7 +57,6 @@ function buildUrl(path: string, query?: Query) {
 
 let refreshing: Promise<boolean> | null = null;
 
-/** Single-flight refresh: concurrent 401s share one refresh request. */
 async function tryRefresh(): Promise<boolean> {
   const refresh = tokenStore.refresh;
   if (!refresh) return false;

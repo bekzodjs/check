@@ -69,7 +69,6 @@ function TasksView() {
     if (saved) setView(saved);
   }, []);
 
-  // Reference data for filters & the form
   useEffect(() => {
     api<Paginated<Client>>('/clients', { query: { page_size: 200, ordering: 'full_name' } })
       .then((r) => setClients(r.results))
@@ -77,7 +76,6 @@ function TasksView() {
     if (isStaff) api<User[]>('/users/assignees').then(setAssignees).catch(() => undefined);
   }, [isStaff]);
 
-  // Open a task from a dashboard link (?open=<id>)
   useEffect(() => {
     const id = params.get('open');
     if (id) api<Task>(`/tasks/${id}`).then(setDetail).catch(() => undefined);
@@ -90,7 +88,7 @@ function TasksView() {
       query: {
         search: q,
         ...filters,
-        status: kanban ? '' : filters.status, // the board shows all statuses as columns
+        status: kanban ? '' : filters.status,
         overdue: filters.overdue ? 'true' : undefined,
         ordering: kanban ? 'due_date' : ordering,
         page: kanban ? 1 : page,
@@ -114,7 +112,6 @@ function TasksView() {
     localStorage.setItem('tasks_view', v);
   };
 
-  /** Optimistic status change shared by the table, kanban board and detail modal. */
   const changeStatus = async (task: Task, status: TaskStatus) => {
     const patch = (fn: (t: Task) => Task) => setData((d) => (d ? { ...d, results: d.results.map((t) => (t.id === task.id ? fn(t) : t)) } : d));
     patch((t) => ({ ...t, status }));
@@ -190,7 +187,6 @@ function TasksView() {
         }
       />
 
-      {/* Filters */}
       <Card className="mb-4 p-4">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[2fr_repeat(5,1fr)_auto]">
           <div className="relative sm:col-span-2 lg:col-span-4 xl:col-span-1">
@@ -332,7 +328,6 @@ function TasksView() {
             </table>
           </div>
 
-          {/* Mobile cards */}
           <ul className="divide-y divide-slate-100 md:hidden">
             {data?.results.map((t) => (
               <li key={t.id} className="p-4">

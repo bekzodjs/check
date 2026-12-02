@@ -11,7 +11,6 @@ function zeroMap<T extends string>(values: T[]): Record<T, number> {
   return Object.fromEntries(values.map((v) => [v, 0])) as Record<T, number>;
 }
 
-/** Every number here is computed over the caller's visible data only (same scoping as the list APIs). */
 @Injectable()
 export class DashboardService {
   constructor(
@@ -117,7 +116,6 @@ export class DashboardService {
         .getRawMany<{ day: string; count: number }>(),
     ]);
 
-    // 14-day series for the activity chart (days without data are 0).
     const timeline = Array.from({ length: 14 }, (_, i) => {
       const day = todayISO(i - 13);
       return {

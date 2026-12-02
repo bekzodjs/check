@@ -6,7 +6,6 @@ import { forwardRef, useEffect } from 'react';
 import { PRIORITY_LABEL, PRIORITY_STYLE, STATUS_LABEL, STATUS_STYLE } from '@/lib/format';
 import type { TaskPriority, TaskStatus } from '@/lib/types';
 
-// ---------------------------------------------------------------- Button
 type BtnVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export function Button({
   variant = 'primary',
@@ -37,7 +36,6 @@ export function Button({
   );
 }
 
-// ---------------------------------------------------------------- Fields
 const fieldBase =
   'block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-800 shadow-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 disabled:bg-slate-50';
 const fieldState = (error?: string) =>
@@ -117,7 +115,6 @@ export function Select({
   );
 }
 
-// ---------------------------------------------------------------- Badges
 export function StatusBadge({ status }: { status: TaskStatus }) {
   return (
     <span
@@ -153,7 +150,6 @@ export function OverdueBadge() {
   );
 }
 
-// ---------------------------------------------------------------- Modal
 export function Modal({
   open,
   onClose,
@@ -244,7 +240,6 @@ export function ConfirmDialog({
   );
 }
 
-// ---------------------------------------------------------------- Misc
 export function Spinner({ className }: { className?: string }) {
   return <Loader2 className={clsx('h-5 w-5 animate-spin text-brand-600', className)} />;
 }

@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+import '../load-env';
 import 'reflect-metadata';
 import * as bcrypt from 'bcryptjs';
 import { DataSource } from 'typeorm';
@@ -10,11 +10,6 @@ import { Task } from '../tasks/task.entity';
 import { User } from '../users/user.entity';
 import { buildDataSourceOptions } from './typeorm.config';
 
-/**
- * Idempotent seed:
- *  1. Creates the first admin from ADMIN_EMAIL / ADMIN_PASSWORD if it doesn't exist.
- *  2. If SEED_DEMO=true and the DB has no clients yet, adds demo users, clients, tasks, comments.
- */
 async function run() {
   const ds = await new DataSource(buildDataSourceOptions()).initialize();
   const users = ds.getRepository(User);

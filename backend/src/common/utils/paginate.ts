@@ -21,10 +21,6 @@ export async function paginate<T extends ObjectLiteral>(
   return { count, page, page_size: pageSize, total_pages: Math.ceil(count / pageSize), results };
 }
 
-/**
- * Applies `?ordering=field` / `?ordering=-field` through a whitelist that maps
- * public field names to SQL columns (so ordering can't be used for SQL injection).
- */
 export function applyOrdering<T extends ObjectLiteral>(
   qb: SelectQueryBuilder<T>,
   ordering: string | undefined,
@@ -43,7 +39,6 @@ export function applyOrdering<T extends ObjectLiteral>(
   return qb.orderBy(column, desc ? 'DESC' : 'ASC').addOrderBy(fallback[0], fallback[1]);
 }
 
-/** Today's date as YYYY-MM-DD (server local time). */
 export function todayISO(offsetDays = 0): string {
   const d = new Date();
   d.setDate(d.getDate() + offsetDays);

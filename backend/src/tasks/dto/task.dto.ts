@@ -32,7 +32,6 @@ export class CreateTaskDto {
   @IsUUID()
   client_id: string;
 
-  /** Active employee to assign the task to (optional) */
   @IsOptional()
   @Transform(emptyToNull)
   @ValidateIf((_, v) => v !== null)
@@ -47,7 +46,6 @@ export class CreateTaskDto {
   @IsEnum(TaskPriority)
   priority?: TaskPriority;
 
-  /** YYYY-MM-DD */
   @IsOptional()
   @Transform(emptyToNull)
   @ValidateIf((_, v) => v !== null)
@@ -63,7 +61,6 @@ export class ChangeStatusDto {
 }
 
 export class AssignTaskDto {
-  /** User id, or null to unassign */
   @Transform(emptyToNull)
   @ValidateIf((_, v) => v !== null)
   @IsUUID()
@@ -82,7 +79,6 @@ export class TasksQueryDto extends PaginationQueryDto {
   @IsEnum(TaskPriority)
   priority?: TaskPriority;
 
-  /** User id, or "me" */
   @IsOptional()
   @IsString()
   assigned_to?: string;
@@ -91,7 +87,6 @@ export class TasksQueryDto extends PaginationQueryDto {
   @IsUUID()
   client?: string;
 
-  /** Exact due date (YYYY-MM-DD) */
   @IsOptional()
   @IsDateString()
   due_date?: string;
@@ -104,7 +99,6 @@ export class TasksQueryDto extends PaginationQueryDto {
   @IsDateString()
   due_date_to?: string;
 
-  /** true → only overdue tasks; false → only not overdue */
   @IsOptional()
   @Transform(toBool)
   @IsBoolean()

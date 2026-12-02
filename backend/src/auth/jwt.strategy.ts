@@ -21,10 +21,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  /**
-   * The user is re-loaded on every request so that role changes and
-   * deactivation take effect immediately, even for already-issued tokens.
-   */
   async validate(payload: AccessPayload): Promise<User> {
     if (payload.type !== 'access') throw new UnauthorizedException('Invalid token type');
     const user = await this.users.findOne({ where: { id: payload.sub } });

@@ -40,7 +40,6 @@ describe('RBAC, CRUD & business rules (e2e)', () => {
     await app.close();
   });
 
-  // ------------------------------------------------------------------ users
   describe('Users (admin only)', () => {
     it('non-admins get 403', async () => {
       await api().get('/api/v1/users').set(auth(manager.token)).expect(403);
@@ -104,7 +103,6 @@ describe('RBAC, CRUD & business rules (e2e)', () => {
     });
   });
 
-  // ---------------------------------------------------------------- clients
   describe('Clients', () => {
     it('employee cannot create clients', async () => {
       await newClient(emp).expect(403);
@@ -161,7 +159,6 @@ describe('RBAC, CRUD & business rules (e2e)', () => {
     });
   });
 
-  // ------------------------------------------------------------------ tasks
   describe('Tasks', () => {
     let clientId: string;
     let taskId: string;
@@ -287,7 +284,6 @@ describe('RBAC, CRUD & business rules (e2e)', () => {
     });
   });
 
-  // --------------------------------------------------------------- comments
   describe('Comments', () => {
     it('visible-task users comment; only the author edits/deletes', async () => {
       const clientId = (await newClient(manager)).body.id;
@@ -326,7 +322,6 @@ describe('RBAC, CRUD & business rules (e2e)', () => {
     });
   });
 
-  // -------------------------------------------------------------- dashboard
   describe('Dashboard', () => {
     it('returns role-scoped statistics', async () => {
       const a = await api().get('/api/v1/dashboard/summary').set(auth(admin.token)).expect(200);

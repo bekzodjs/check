@@ -58,7 +58,6 @@ export function fmtDateTime(value?: string | null) {
   return `${fmtDate(value)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
-/** Frontend mirror of backend permissions — used only to show/hide controls. */
 export function canManageTask(task: Task, me: User) {
   if (me.role === 'admin') return true;
   if (me.role === 'manager') {

@@ -32,7 +32,6 @@ export class UsersController {
     return this.usersService.findAll(q);
   }
 
-  /** Overrides the controller-level admin restriction: managers need this to assign tasks. */
   @Get('assignees')
   @Roles(Role.ADMIN, Role.MANAGER)
   @ApiOperation({ summary: 'Active employees available for task assignment (admin, manager)' })

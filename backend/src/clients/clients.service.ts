@@ -11,12 +11,6 @@ import { ClientsQueryDto, CreateClientDto, UpdateClientDto } from './dto/client.
 export class ClientsService {
   constructor(@InjectRepository(Client) private readonly clients: Repository<Client>) {}
 
-  /**
-   * Row-level visibility:
-   *  - admin    → every (non-deleted) client
-   *  - manager  → clients they created
-   *  - employee → read-only: clients of the tasks assigned to them
-   */
   scoped(user: User): SelectQueryBuilder<Client> {
     const qb = this.clients
       .createQueryBuilder('c')
@@ -88,7 +82,6 @@ export class ClientsService {
     return this.findOne(id, user);
   }
 
-  /** Soft delete: the row stays for history, but disappears from the API and can't get new tasks. */
   async remove(id: string, user: User): Promise<void> {
     const client = await this.findOne(id, user);
     this.assertCanWrite(client, user);
